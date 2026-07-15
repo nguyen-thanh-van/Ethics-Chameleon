@@ -1,0 +1,16 @@
+Ethik-Chamäleon — Lokale Version
+================================
+
+So spielst du:
+1. Doppelklick auf "Ethik-Chamaeleon.html" — das Spiel öffnet sich im Browser.
+   Kein Internet, kein Server, keine Installation nötig.
+2. "Spiel starten" klicken, dann in das Spiel klicken, um die Maussteuerung zu aktivieren.
+
+Steuerung:
+- WASD: Bewegen
+- Maus: Umsehen (lokal mit echter Ego-Maussteuerung)
+- Linksklick: Figur fangen (Fadenkreuz, Reichweite ca. 6 m)
+- Tab: Konzept-Hinweise ein-/ausblenden
+- Du hast 700 Sekunden, um alle 13 getarnten Ethik-Konzept-Figuren zu finden.
+
+Tipp: Alle ~45 Sekunden pfeift eine ungefundene Figur kurz und verrät ihre Position.
