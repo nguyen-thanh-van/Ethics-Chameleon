@@ -19,6 +19,12 @@ modules on `file://`.
 
 Add `?debug` to the URL for an FPS and draw-call overlay.
 
+## Publishing
+
+`.github/workflows/pages.yml` builds every pull request and publishes `main` to
+<https://nguyen-thanh-van.github.io/Ethics-Chameleon/>. This needs to be enabled once
+in the repository: Settings > Pages > Source: "GitHub Actions".
+
 ## Structure
 
 | Path | Contents |
