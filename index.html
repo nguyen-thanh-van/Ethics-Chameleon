@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ethik-Chamäleon</title>
+<link rel="stylesheet" href="/src/styles/index.css" />
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<div id="debug-overlay"></div>
+<div id="crosshair"></div>
+<div class="cross-dot" id="cross-dot"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-pill" id="timer">11:40</div>
+  <div class="hud-pill" id="counter">Gefunden: 0/13</div>
+  <button class="hud-pill" id="hint-toggle">☰ Konzepte (Tab)</button>
+  <div id="hint-panel">
+    <h3>Konzepte — Hinweise</h3>
+    <ul id="hint-list"></ul>
+  </div>
+</div>
+
+<!-- Start screen -->
+<div id="start-screen">
+  <div class="panel">
+    <svg class="logo" width="120" height="120" viewBox="0 0 120 120" fill="none" aria-label="Ethik-Chamäleon Logo">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4ec9a8"/><stop offset="1" stop-color="#3a7bd5"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" stroke="url(#lg)" stroke-width="4" fill="rgba(78,201,168,0.06)"/>
+      <!-- chameleon head + curled tail -->
+      <path d="M34 74 q-6 -30 22 -34 q20 -3 28 12 q4 8 -2 14" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M80 66 q10 6 6 18 q-3 9 -13 8 q-8 -1 -6 -9 q1 -5 6 -4" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="44" cy="52" r="7" fill="#ffd24a"/>
+      <circle cx="44" cy="52" r="3" fill="#1b2430"/>
+      <!-- tongue toward a dot (the "catch") -->
+      <path d="M56 44 L86 34" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="88" cy="33" r="5" fill="#ff5a6a"/>
+    </svg>
+    <h1>Ethik-Chamäleon</h1>
+    <p class="subtitle">Ein 3D-Suchspiel zu „Ethik und Verantwortung in einer digitalen Welt" · Universität zu Köln</p>
+    <div class="instructions">
+      Du bist der <strong>Jäger</strong>. In diesem Raum verstecken sich <strong><span data-concept-count>13</span> getarnte Figuren</strong> — jede verkörpert ein Ethik-Konzept und ist so bemalt, dass sie mit ihrem Versteck verschmilzt.
+      <br><br>
+      <strong>Steuerung:</strong> <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> Bewegen · <span id="look-hint"><span class="kbd">Maus</span> Umsehen</span> · <span class="kbd">Klick</span> zum Fangen (Fadenkreuz, Reichweite ~6 m) · <span class="kbd">Tab</span> Konzept-Hinweise
+      <br><br>
+      Du hast <strong><span data-game-seconds>700</span> Sekunden</strong>. Finde alle <span data-concept-count>13</span>! Ab und zu <strong>pfeift</strong> eine Figur und verrät sich kurz.
+    </div>
+    <button class="btn" id="start-btn">Spiel starten</button>
+  </div>
+</div>
+
+<!-- Concept card -->
+<div id="card-overlay" style="display:none">
+  <div id="card">
+    <span class="card-badge">Konzept gefangen ✓</span>
+    <h2 id="card-name">Konzept</h2>
+    <div id="card-zone">Zone</div>
+    <div class="card-section"><h4>Definition</h4><p id="card-def"></p></div>
+    <div class="card-section"><h4>Warum hier?</h4><p id="card-why"></p></div>
+    <div id="card-progress"></div>
+    <button class="btn" id="card-continue">Weiter suchen</button>
+  </div>
+</div>
+
+<!-- End screen -->
+<div id="end-screen" style="display:none">
+  <div class="panel">
+    <h2 id="end-title">Ende</h2>
+    <div id="end-summary"></div>
+    <div id="end-learn"></div>
+    <button class="btn" id="replay-btn">Nochmal spielen</button>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

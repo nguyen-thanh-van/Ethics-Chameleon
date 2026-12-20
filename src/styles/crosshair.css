@@ -1,0 +1,16 @@
+/* Crosshair */
+#crosshair {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 40; pointer-events: none; display: none;
+}
+#crosshair::before, #crosshair::after {
+  content: ""; position: absolute; background: rgba(255,255,255,0.85);
+  box-shadow: 0 0 3px rgba(0,0,0,0.8);
+}
+#crosshair::before { width: 2px; height: 18px; left: -1px; top: -9px; }
+#crosshair::after { width: 18px; height: 2px; left: -9px; top: -1px; }
+.cross-dot {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 6px; height: 6px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.9);
+  z-index: 41; pointer-events: none; display: none; box-shadow: 0 0 4px rgba(0,0,0,0.8);
+}
