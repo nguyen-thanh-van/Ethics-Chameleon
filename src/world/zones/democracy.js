@@ -2,8 +2,9 @@ import * as THREE from "three";
 import { signTexture } from "../textures.js";
 
 // Digital Democracy: voting booth + ballot box + screen
-export function buildDemocracy({ scene, box, addColliderBox }) {
+export function buildDemocracy({ scene, box, rug, addColliderBox }) {
   const x = -6, z = 18;
+  rug(x + 0.5, z, 6, 5, 0x5f7fae);
   // booth frame
   box(2.2, 0.1, 2.2, 0x888888, x, 0.05, z);
   box(0.1, 2.4, 2.2, 0x3a5b8c, x - 1.05, 1.2, z);

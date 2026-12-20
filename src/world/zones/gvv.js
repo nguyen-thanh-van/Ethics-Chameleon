@@ -2,9 +2,11 @@ import * as THREE from "three";
 import { mat } from "../materials.js";
 
 // Giving Voice to Values: lectern + mic + megaphone + stage
-export function buildGVV({ scene, box, cyl, addColliderBox }) {
+export function buildGVV({ scene, box, cyl, rug, addColliderBox }) {
   const x = 6, z = 18;
+  rug(x, z - 0.6, 7, 5.4, 0xa8543f);
   // stage
+  box(2, 0.2, 0.5, 0x8c5a30, x, 0.1, z - 2.2); // step
   box(5, 0.4, 3, 0x7a4a24, x, 0.2, z - 0.5);
   // lectern
   box(1, 1.3, 0.7, 0x7a4a24, x, 1.05, z);

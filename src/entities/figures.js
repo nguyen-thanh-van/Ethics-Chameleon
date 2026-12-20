@@ -3,7 +3,7 @@ import { CATCH_RANGE } from "../config.js";
 import { applyPose, createFigure } from "./figure.js";
 
 // The hidden figures of the current round: placing, aiming at and removing them.
-export function createFigures({ scene, camera, concepts }) {
+export function createFigures({ scene, camera, concepts, refreshShadows }) {
   const raycaster = new THREE.Raycaster();
   const center = new THREE.Vector2(0, 0);
   let list = []; // {mesh, data, caught}
@@ -13,6 +13,7 @@ export function createFigures({ scene, camera, concepts }) {
     list.forEach((f) => scene.remove(f.mesh));
     targets = [];
     list = concepts.map(place);
+    refreshShadows();
   }
 
   function place(c) {
@@ -51,6 +52,7 @@ export function createFigures({ scene, camera, concepts }) {
   function update() {
     list.forEach(({ mesh }) => {
       if (!mesh.userData.vanishing) return;
+      refreshShadows();
       mesh.scale.multiplyScalar(0.86);
       mesh.position.y += 0.04;
       if (mesh.scale.x < 0.05) {

@@ -28,7 +28,7 @@ Add `?debug` to the URL for an FPS and draw-call overlay.
 | `src/config.js` | Tunable values: time, reach, speed, room size |
 | `src/data/concepts.js` | The concepts: texts, riddle, colour, position, pose |
 | `src/core/` | Renderer, frame loop, keyboard and mouse input |
-| `src/world/` | Room, lights, textures, building blocks (`world.js`) |
+| `src/world/` | Room, lights, textures, decoration, building blocks (`world.js`) |
 | `src/world/zones/` | Scenery, one file per concept |
 | `src/entities/` | Player and hidden figures |
 | `src/game/` | Rules, game modes, whistle hints |

@@ -7,7 +7,7 @@ import { createTaunt } from "./taunt.js";
 // menu -> playing <-> card -> win | lose
 export function createGame({ engine, world, input, ui, sfx, concepts }) {
   const { scene, camera } = engine;
-  const figures = createFigures({ scene, camera, concepts });
+  const figures = createFigures({ scene, camera, concepts, refreshShadows: engine.refreshShadows });
   const player = createPlayer({ camera, keys: input.keys, colliders: world.colliders });
   const taunt = createTaunt({ scene, sfx, figures });
 

@@ -8,6 +8,7 @@ import { createUI } from "./ui/index.js";
 import { createWorld } from "./world/world.js";
 import { buildLights } from "./world/lights.js";
 import { buildRoom } from "./world/room.js";
+import { buildDecor } from "./world/decor.js";
 import { buildZones } from "./world/zones/index.js";
 import { createDebugOverlay } from "./debug/overlay.js";
 import { installTestHooks } from "./debug/testHooks.js";
@@ -25,6 +26,7 @@ const world = createWorld(engine.scene);
 buildLights(engine.scene);
 buildRoom(world);
 buildZones(world, CONCEPTS);
+buildDecor(world);
 
 const input = createInput({
   canvas: engine.renderer.domElement,
