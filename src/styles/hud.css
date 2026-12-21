@@ -1,0 +1,16 @@
+/* HUD */
+#hud { position: fixed; inset: 0; z-index: 30; pointer-events: none; display: none; }
+.hud-pill {
+  position: fixed; background: var(--surface); backdrop-filter: blur(10px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px;
+  font-variant-numeric: tabular-nums; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+#timer { top: 18px; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+#timer.danger { color: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+#counter { top: 18px; right: 18px; font-size: 16px; font-weight: 600; color: var(--primary); }
+#hint-toggle {
+  top: 18px; left: 18px; pointer-events: auto; cursor: pointer; font-size: 14px; font-weight: 600;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border);
+}
+#hint-toggle:hover { border-color: var(--primary); }
