@@ -41,6 +41,7 @@ in the repository: Settings > Pages > Source: "GitHub Actions".
 | `src/audio/` | Synthesised sound effects |
 | `src/ui/`, `src/styles/` | Screens and HUD |
 | `src/debug/` | Debug overlay and globals for automated tests |
+| `src/assets/` | Tab icon (`favicon.svg`), inlined into the build via `?inline` |
 
 `game/` controls the UI and the world; `ui/` only reports clicks through the callbacks
 set in `main.js`, and `world/` knows nothing about the rules.
